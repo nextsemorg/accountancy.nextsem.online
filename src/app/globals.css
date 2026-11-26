@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&family=Source+Code+Pro:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-blue: #2563eb;
+  --color-blue-hover: #1d4ed8;
+  --color-blue-accent: #3b82f6;
+  --font-sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Source Code Pro', 'Consolas', 'Courier New', monospace;
+}
+
+/* ==========================================================================
+   STRICT PALETTE: BLUE, BLACK & WHITE (LIGHT & DARK THEMES)
+   ========================================================================== */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ── Light Mode (White background, Black text, Blue accents) ── */
+:root, html.light, html:not(.dark) {
+  --background:         #ffffff;
+  --foreground:         #000000;
+  --surface:            #ffffff;
+  --surface-card:       #f8fafc;
+  --surface-border:     #e2e8f0;
+  --text-muted:         #64748b;
+  --theme-bg:           #ffffff;
+  --theme-surface:      #f8fafc;
+  --theme-card:         #ffffff;
+  --theme-text:         #000000;
+  --theme-text-muted:   #475569;
+  --theme-text-subtle:  #94a3b8;
+  --theme-border:       #e2e8f0;
+  --theme-btn-bg:       #2563eb;
+  --theme-btn-text:     #ffffff;
+  --theme-btn-blue-bg:  #2563eb;
+  --theme-accent:       #2563eb;
+  --dot-color:          rgba(0, 0, 0, 0.05);
+}
+
+/* ── Dark Mode (Black background, White text, Blue accents) ── */
+html.dark {
+  --background:         #000000;
+  --foreground:         #ffffff;
+  --surface:            #0a0a0a;
+  --surface-card:       #111111;
+  --surface-border:     #262626;
+  --text-muted:         #94a3b8;
+  --theme-bg:           #000000;
+  --theme-surface:      #0a0a0a;
+  --theme-card:         #111111;
+  --theme-text:         #ffffff;
+  --theme-text-muted:   #94a3b8;
+  --theme-text-subtle:  #64748b;
+  --theme-border:       #262626;
+  --theme-btn-bg:       #2563eb;
+  --theme-btn-text:     #ffffff;
+  --theme-btn-blue-bg:  #1d4ed8;
+  --theme-accent:       #3b82f6;
+  --dot-color:          rgba(255, 255, 255, 0.06);
+}
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 0 !important;
+  margin: 0 !important;
+  touch-action: auto !important; /* Full 2-finger pinch-to-zoom enabled */
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.dark, html.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.light, html.light body, html:not(.dark), html:not(.dark) body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+a, button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
+}
+
+a:active, button:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+  transition: transform 0.05s ease-out, opacity 0.05s ease-out;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Custom Scrollbar in Blue & Black/White */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 9999px;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.5);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2563eb transparent;
+}
+
+/* Shimmer Animation in Blue / White */
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  50% { transform: translateX(200%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(37, 99, 235, 0.2), transparent);
+  transform: translateX(-100%) skewX(-15deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(37, 99, 235, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(37, 99, 235, 0.6); }
+  100% { box-shadow: 0 0 10px rgba(37, 99, 235, 0.3); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes slow-rotate {
+  0% { transform: rotate(0deg); }
+  55% { transform: scale(1.15) rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-slow-rotate {
+  animation: slow-rotate 35s infinite linear;
+}
+
+/* Hide Google Translate Default UI */
+#google_translate_element {
+  display: none !important;
+}
+.skiptranslate, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+.goog-tooltip, .goog-tooltip:hover {
+  display: none !important;
+}
+.goog-text-highlight {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ── STRICT BRAND COLORS: Vibrant Emerald Green (#04AA6D) & Pure White (#ffffff) ── */
+.bg-\[\#04AA6D\], .bg-\[\#04aa6d\] {
+  background-color: #04AA6D !important;
+}
+.hover\:bg-\[\#04AA6D\]\/90:hover, .hover\:bg-\[\#039861\]:hover {
+  background-color: #039861 !important;
+}
+.text-\[\#04AA6D\], .text-\[\#04aa6d\] {
+  color: #04AA6D !important;
+}
+html.dark .text-\[\#04AA6D\], html.dark .text-\[\#04aa6d\] {
+  color: #04AA6D !important;
+}
+.border-\[\#04AA6D\], .border-\[\#04aa6d\] {
+  border-color: #04AA6D !important;
+}
+.border-l-\[\#04AA6D\], .border-l-\[\#04aa6d\] {
+  border-left-color: #04AA6D !important;
+}
+
+/* Focus Mode: Hide top bar when reading a book chapter, but keep bottom navigation active */
+body.in-book-mode #top-nav-header,
+body.in-book-mode .top-nav-header,
+body.in-book-mode #translate-widget,
+body.in-book-mode .translate-btn {
+  display: none !important;
+}
+
+html:has(body.in-home-mode),
+body.in-home-mode {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+  overscroll-behavior: none !important;
+}
+
+/* Shine animation for button hover */
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+.group-hover\/btn\:animate-shine:hover::after,
+.animate-shine {
+  animation: shine 1.2s ease-out infinite;
+}
+
+/* Layout and Spacing Compression for full-screen view */
+body.in-book-mode .prose {
+  max-width: 100% !important;
+}
+body.in-book-mode .prose h1,
+body.in-book-mode .prose h2,
+body.in-book-mode .prose h3 {
+  margin-top: 0.4rem !important;
+  margin-bottom: 0.2rem !important;
+  line-height: 1.2 !important;
+}
+body.in-book-mode .prose p,
+body.in-book-mode .prose ul,
+body.in-book-mode .prose ol,
+body.in-book-mode .prose li {
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+  line-height: 1.35 !important;
+}
+
+body.in-book-mode .prose pre {
+  margin-top: 0.3rem !important;
+  margin-bottom: 0.3rem !important;
+  padding: 0.3rem 0.5rem !important;
+}
+body.in-book-mode .prose blockquote {
+  margin-top: 0.3rem !important;
+  margin-bottom: 0.3rem !important;
+  padding-top: 0.1rem !important;
+  padding-bottom: 0.1rem !important;
+}
+body.in-book-mode .prose div {
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+}
+
+/* Book Mode Typography Styling */
+body.in-book-mode .prose p {
+  line-height: 1.85 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  font-size: 1.05rem !important;
+  letter-spacing: -0.011em !important;
+}
+
+/* Blue & Black/White Card theme variables */
+:root {
+  --profile-card-bg-start: #f8fafc;
+  --profile-card-bg-end: #f1f5f9;
+  --profile-card-border: rgba(37, 99, 235, 0.2);
+  --profile-card-text-primary: #000000;
+  --profile-card-text-secondary: #475569;
+  --profile-card-glow: rgba(37, 99, 235, 0.08);
+  --profile-card-tab-active-bg: rgba(37, 99, 235, 0.08);
+  --profile-card-avatar-bg: #e2e8f0;
+  --profile-card-field-bg: #e2e8f0;
+}
+
+.dark {
+  --profile-card-bg-start: #111111;
+  --profile-card-bg-end: #0a0a0a;
+  --profile-card-border: rgba(37, 99, 235, 0.3);
+  --profile-card-text-primary: #ffffff;
+  --profile-card-text-secondary: #94a3b8;
+  --profile-card-glow: rgba(37, 99, 235, 0.2);
+  --profile-card-tab-active-bg: rgba(37, 99, 235, 0.15);
+  --profile-card-avatar-bg: #1e293b;
+  --profile-card-field-bg: rgba(15, 23, 42, 0.6);
+}
+
+/* ── Nextsem OS Desktop Simulation Custom Styles ── */
+.os-desktop-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .os-desktop-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Glassmorphism Window panels */
+.os-window-glass {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.os-window-header {
+  background: rgba(30, 41, 59, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.os-desktop-shortcut {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.os-desktop-shortcut:hover {
+  background-color: rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.25);
+}
+
+/* Shake animation for wrong drag & drop options */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Viewport fit layout container to prevent scroll-hijacking */
+.viewport-fit {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Print mode utility */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-section, #print-section * {
+    visibility: visible;
+  }
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 1.5rem !important;
+  }
+  .dark #print-section {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Story floating reactions animation */
+@keyframes storyFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.8) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-160px) scale(1.3) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-340px) scale(1.6) rotate(12deg);
+  }
+}
+
+.animate-story-float {
+  animation: storyFloat 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2.5s ease-in-out infinite;
+}
+
+/* Universal Educational Code Word-Wrap: Never put content under horizontal scroll bar */
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+pre code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
