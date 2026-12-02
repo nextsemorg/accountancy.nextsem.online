@@ -384,6 +384,13 @@ export default function AccountancyTsGrewalInteractiveReader() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/notes"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-1.5 rounded-lg border border-emerald-500/30 transition-colors"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            Playlist Notes
+          </Link>
           <span className="text-xs font-black text-slate-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 hidden sm:inline-block">
             Double Entry System
           </span>
