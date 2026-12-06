@@ -385,8 +385,15 @@ export default function AccountancyTsGrewalInteractiveReader() {
 
         <div className="flex items-center gap-2">
           <Link
+            href="/rectification-of-errors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 rounded-lg border border-amber-500/30 transition-colors"
+          >
+            <Calculator className="w-3.5 h-3.5" />
+            Ch. 17: Rectification
+          </Link>
+          <Link
             href="/notes"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-1.5 rounded-lg border border-emerald-500/30 transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-1.5 rounded-lg border border-emerald-500/30 transition-colors"
           >
             <BookOpen className="w-3.5 h-3.5" />
             Playlist Notes
