@@ -180,24 +180,14 @@ export default function ChaptersIndexPage() {
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     {ch.chapterNumber === 8 && (
-                      <>
-                        <a
-                          href="https://drive.google.com/file/d/1APP9pkbQzC6uSJGf_KELndQF6eJXE4y1/view"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center min-h-[42px] px-3 py-2 rounded-xl border border-sky-500/40 bg-sky-950/60 hover:bg-sky-900 text-sky-300 text-xs font-bold"
-                        >
-                          Student Workbook (27p)
-                        </a>
-                        <a
-                          href="https://drive.google.com/file/d/1QsQzic3FAr4lYT2EnoaW3-m56b93Duo7/view"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center min-h-[42px] px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-950/60 hover:bg-emerald-900 text-emerald-300 text-xs font-bold"
-                        >
-                          Teacher Key (27p)
-                        </a>
-                      </>
+                      <a
+                        href="https://drive.google.com/file/d/1APP9pkbQzC6uSJGf_KELndQF6eJXE4y1/view"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center min-h-[42px] px-3 py-2 rounded-xl border border-sky-500/40 bg-sky-950/60 hover:bg-sky-900 text-sky-300 text-xs font-bold"
+                      >
+                        Student Workbook (27p)
+                      </a>
                     )}
                   </div>
                 ) : (
